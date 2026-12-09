@@ -11,7 +11,6 @@
   "preview_urls": true,
   "workers_dev": true,
 
-  "main": ".svelte-kit/cloudflare/_worker.js",
   "assets": {
     "binding": "ASSETS",
     "directory": ".svelte-kit/cloudflare"
