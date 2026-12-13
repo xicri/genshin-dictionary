@@ -104,6 +104,7 @@ out/
 
 # Platforms
 ## Cloudflare
+.cloudflare/
 .wrangler/
 .dev.vars
 worker-configuration.d.ts

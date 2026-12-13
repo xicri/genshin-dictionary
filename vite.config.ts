@@ -8,6 +8,8 @@ import devtoolsJson from "vite-plugin-devtools-json";
 import { getRedirectedLocale } from "./src/lib/i18n/setup.ts";
 import inlangSettings from "./project.inlang/settings.json" with { type: "json" };
 
+import { cloudflare } from "@cloudflare/vite-plugin";
+
 export default defineConfig({
   plugins: [
     tailwindcss(),
@@ -33,14 +35,14 @@ export default defineConfig({
           pattern: "/",
           localized: inlangSettings.locales.map((locale) => ([
             locale,
-            `/${ getRedirectedLocale(locale, { fallback: false }) }`,
+            `/${getRedirectedLocale(locale, { fallback: false })}`,
           ])),
         },
         {
           pattern: "/:path(.*)?",
           localized: inlangSettings.locales.map((locale) => ([
             locale,
-            `/${ getRedirectedLocale(locale, { fallback: false }) }/:path(.*)?`,
+            `/${getRedirectedLocale(locale, { fallback: false })}/:path(.*)?`,
           ])),
         },
       ],
@@ -48,7 +50,7 @@ export default defineConfig({
         { match: "/sitemap.xml", exclude: true },
       ],
     }),
-  ],
+    cloudflare()],
   server: {
     port: 3000,
   },

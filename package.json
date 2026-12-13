@@ -33,6 +33,7 @@
     "purge-cache": "jiti ./scripts/purge-cache.ts",
     "clean": "git clean -dX --exclude=\"!.env\" --force",
     "refresh": "pnpm clean && rm --force ./pnpm-lock.yaml && pnpm install",
+    "deploy": "cf deploy",
     "sync": "wrangler types && svelte-kit sync",
     "prepare": "svelte-kit sync && jiti ./scripts/prepare.ts && pnpm build"
   },
@@ -61,6 +62,7 @@
     "@tailwindcss/vite": "^4.3.4",
     "@types/jsdom": "^30.0.0",
     "@types/node": "^24.19.2",
+    "cf": "^1.1.0",
     "concurrently": "^10.0.6",
     "eslint": "^10.14.0",
     "eslint-plugin-jsonc": "^3.4.2",
