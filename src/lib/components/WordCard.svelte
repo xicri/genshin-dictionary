@@ -200,12 +200,12 @@ h5.linebreak {
       >
         {@html word.notesEn}
       </div>
-    {:else if word.notesZh && locale === "zh-CN"}
+    {:else if locale === "zh-CN" && (word.notesZh || word.notesZhTW)}
       <div
         class="results__description-section"
         data-e2e="notesZh"
       >
-        {@html word.notesZh}
+        {@html word.notesZh ?? word.notesZhTW}
       </div>
     {:else if locale === "zh-TW" && (word.notesZhTW || word.notesZh)}
       <div
